@@ -1,0 +1,48 @@
+# SolarEdge OAuth 2.0 live tokens (never commit or overwrite on deploy)
+solaredge_tokens.json
+**/solaredge_tokens.json
+
+# Secrets, credentials, and environment files (keep .env.op with op:// refs)
+.env
+.env.*
+!.env.op
+*.dpapi
+*.sde
+*.key
+*.pem
+*.pfx
+1pass.docx
+
+# Production snapshots and database/GIS backups
+UtilityBilling_production_*/
+UtilityBilling_Sandbox_*
+*.bak
+*.gdb/
+*.mdb
+
+# Runtime data, downloads, logs, and ETL state
+downloads/
+logs/
+*.log
+etl_state.json
+last_sync.txt
+last_sync_status.json
+
+# One-off scratch / exploration scripts
+UtilityBilling_LocalTest/scratch/
+
+# Python artifacts and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+*.egg-info/
+.pytest_cache/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
