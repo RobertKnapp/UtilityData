@@ -51,3 +51,10 @@ The project is split into distinct environments managed as separate folders:
 4. **Free Developer Tier Limits & Optimizations**:
    - The SolarEdge Free tier allows **2,000 credits/month**, **10 calls/min**, **1 app**, with **no overage** (calls pause at the monthly limit).
    - `solar_edge.py` optimizes credit usage by skipping `Monthly` calls when the prior completed month is already in SQL Server, skipping `Daily` calls when already up to date, and refreshing `/devices` weekly on Fridays only (~8 calls/night Sat–Thu, ~10 on Fridays, ~250 calls/month total). Avoid multi-year 15-minute historical backfills on the Free tier.
+
+## Git & GitHub Repository Context
+1. **Repository**: Private GitHub repository at `https://github.com/RobertKnapp/UtilityData` (default branch `main`, remote `origin` over HTTPS authenticated via Windows Git Credential Manager).
+2. **Secrets & `.gitignore` Policy**:
+   - **Safe to commit**: `UtilityBilling_LocalTest\.env.op` contains only 1Password secret references (`op://Sandbox/...`) resolved at runtime via `utility/run_op.ps1` (which reads the DPAPI-encrypted 1Password Service Account token from `%LOCALAPPDATA%\UtilityBilling_LocalTest\op_sa_token.dpapi`).
+   - **Excluded by `.gitignore`** (never force-add or commit): live OAuth tokens (`solaredge_tokens.json`), credentials/keys (`.env`, `*.dpapi`, `*.sde`, `*.key`, `*.pem`, `1pass.docx`), production snapshots and database/GIS backups (`UtilityBilling_production_*/`, `UtilityBilling_Sandbox_*`, `*.bak`, `*.gdb/`), runtime outputs (`downloads/`, `logs/`, `etl_state.json`, `last_sync.txt`), and one-off debug scripts (`UtilityBilling_LocalTest/scratch/`).
+3. **Commit Hygiene**: Before committing, verify `git status` to ensure no secrets, runtime artifacts, or production backups are staged. Always keep `UtilityBilling_LocalTest` clean and self-contained.
